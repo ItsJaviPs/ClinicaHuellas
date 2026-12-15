@@ -36,6 +36,11 @@ public class MascotaDAO {
         return mascotas;
     }
 
+    public static void insertar(String nombre, String especie, LocalDate fechaNacimiento,
+                                String nombreDueno, String telefonoDueno) {
+        mascotas.add(new Mascota(siguienteIdMascota++, nombre, especie, fechaNacimiento, nombreDueno, telefonoDueno));
+    }
+
     public static void borrar(Mascota mascota) {
         mascotas.remove(mascota);
     }

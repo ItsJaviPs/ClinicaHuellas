@@ -1,5 +1,6 @@
 package cesur.dam.huellas.controllers;
 
+import cesur.dam.huellas.App;
 import cesur.dam.huellas.dao.MascotaDAO;
 import cesur.dam.huellas.models.Mascota;
 import javafx.collections.FXCollections;
@@ -7,6 +8,7 @@ import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
+import javafx.scene.Parent;
 import javafx.scene.control.Alert;
 import javafx.scene.control.ButtonBar;
 import javafx.scene.control.ButtonType;
@@ -17,6 +19,7 @@ import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.scene.control.cell.PropertyValueFactory;
 
+import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;
 
@@ -82,6 +85,14 @@ public class PrincipalController implements Initializable {
         }
         lblResumen.setText(resumen.trim());
         lblTotal.setText(String.format("Total facturado: %.2f €", MascotaDAO.totalFacturado()));
+    }
+
+    @FXML
+    private void nuevaMascota(ActionEvent event) throws IOException {
+        Parent root = App.loadFXML("alta");
+        App.abrirModal(root, "Alta de mascota");
+        filtrar();
+        actualizarResumen();
     }
 
     @FXML

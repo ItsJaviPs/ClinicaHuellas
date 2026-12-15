@@ -4,8 +4,9 @@ import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
-import javafx.stage.Stage;
 import javafx.scene.image.Image;
+import javafx.stage.Modality;
+import javafx.stage.Stage;
 
 import java.io.IOException;
 
@@ -28,6 +29,16 @@ public class App extends Application {
 
     public static Parent loadFXML(String fxml) throws IOException {
         return readFXML(fxml).load();
+    }
+
+    public static void abrirModal(Parent root, String titulo) {
+        Scene scene = new Scene(root);
+        Stage stage = new Stage();
+        stage.setTitle(titulo);
+        stage.getIcons().add(new Image(App.class.getResource("logo.png").toExternalForm()));
+        stage.initModality(Modality.APPLICATION_MODAL);
+        stage.setScene(scene);
+        stage.showAndWait();
     }
 
     public static void main(String[] args) {
