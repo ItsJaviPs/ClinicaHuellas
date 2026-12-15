@@ -4,8 +4,12 @@ import cesur.dam.huellas.dao.MascotaDAO;
 import cesur.dam.huellas.models.Mascota;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
+import javafx.scene.control.Alert;
+import javafx.scene.control.ButtonBar;
+import javafx.scene.control.ButtonType;
 import javafx.scene.control.ChoiceBox;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
@@ -63,5 +67,37 @@ public class PrincipalController implements Initializable {
                 visibles.add(m);
             }
         }
+    }
+
+    @FXML
+    private void borrarMascota(ActionEvent event) {
+        Mascota seleccionada = tablaMascotas.getSelectionModel().getSelectedItem();
+        if (seleccionada == null) {
+            mostrarAviso("Selecciona una mascota de la tabla para borrarla.");
+            return;
+        }
+
+        Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
+        alert.setHeaderText(null);
+        alert.setTitle("Borrando...");
+        alert.setContentText("¿Seguro que quieres borrar a " + seleccionada.getNombre() + "? Se perderán también sus visitas.");
+
+        ButtonType okButton = new ButtonType("Sí", ButtonBar.ButtonData.YES);
+        ButtonType noButton = new ButtonType("No", ButtonBar.ButtonData.NO);
+        alert.getButtonTypes().setAll(okButton, noButton);
+        var result = alert.showAndWait();
+
+        if (result.get() == okButton) {
+            MascotaDAO.borrar(seleccionada);
+            filtrar();
+        }
+    }
+
+    private void mostrarAviso(String mensaje) {
+        Alert alert = new Alert(Alert.AlertType.WARNING);
+        alert.setHeaderText(null);
+        alert.setTitle("Aviso");
+        alert.setContentText(mensaje);
+        alert.showAndWait();
     }
 }

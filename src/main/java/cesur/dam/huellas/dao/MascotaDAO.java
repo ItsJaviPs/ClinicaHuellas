@@ -36,6 +36,10 @@ public class MascotaDAO {
         return mascotas;
     }
 
+    public static void borrar(Mascota mascota) {
+        mascotas.remove(mascota);
+    }
+
     public static void registrarVisita(Mascota mascota, LocalDate fecha, String motivo, double importe) {
         mascota.getVisitas().add(new Visita(siguienteIdVisita++, fecha, motivo, importe));
         if (mascota.getUltimaVisita() == null || fecha.isAfter(mascota.getUltimaVisita())) {
