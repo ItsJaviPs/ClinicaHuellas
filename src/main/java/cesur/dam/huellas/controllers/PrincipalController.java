@@ -7,6 +7,7 @@ import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
 import javafx.scene.Parent;
 import javafx.scene.control.Alert;
@@ -92,6 +93,23 @@ public class PrincipalController implements Initializable {
         Parent root = App.loadFXML("alta");
         App.abrirModal(root, "Alta de mascota");
         filtrar();
+        actualizarResumen();
+    }
+
+    @FXML
+    private void verFicha(ActionEvent event) throws IOException {
+        Mascota seleccionada = tablaMascotas.getSelectionModel().getSelectedItem();
+        if (seleccionada == null) {
+            mostrarAviso("Selecciona una mascota de la tabla para ver su ficha.");
+            return;
+        }
+
+        FXMLLoader fxmlLoader = App.readFXML("ficha");
+        Parent root = fxmlLoader.load();
+        FichaController ficha = fxmlLoader.getController();
+        ficha.setMascota(seleccionada);
+        App.abrirModal(root, "Ficha de " + seleccionada.getNombre());
+
         actualizarResumen();
     }
 

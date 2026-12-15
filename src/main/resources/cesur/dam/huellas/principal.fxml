@@ -66,6 +66,7 @@
             <HBox spacing="10.0" BorderPane.alignment="CENTER">
                <children>
                   <Button mnemonicParsing="false" onAction="#borrarMascota" styleClass="boton-destacado" text="Borrar" />
+                  <Button mnemonicParsing="false" onAction="#verFicha" styleClass="boton-principal" text="Ver ficha" />
                   <Button mnemonicParsing="false" onAction="#nuevaMascota" styleClass="boton-destacado" text="Nueva mascota" />
                </children>
             </HBox>
