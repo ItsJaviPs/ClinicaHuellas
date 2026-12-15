@@ -5,6 +5,7 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
+import javafx.scene.image.Image;
 
 import java.io.IOException;
 
@@ -16,6 +17,7 @@ public class App extends Application {
     public void start(Stage stage) throws IOException {
         scene = new Scene(loadFXML("principal"));
         stage.setTitle("Clínica Huellas");
+        stage.getIcons().add(new Image(App.class.getResource("logo.png").toExternalForm()));
         stage.setScene(scene);
         stage.show();
     }

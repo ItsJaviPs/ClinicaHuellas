@@ -1,10 +1,31 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import java.net.URL?>
 <?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
 <?import javafx.scene.layout.*?>
 
 <BorderPane prefHeight="680.0" prefWidth="900.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1">
+    <stylesheets>
+        <URL value="@estilos.css" />
+    </stylesheets>
     <top>
-        <Label text="Clínica Huellas" />
+        <HBox styleClass="cabecera">
+            <children>
+                <ImageView fitHeight="64.0" preserveRatio="true">
+                    <image>
+                        <Image url="@logo.png" />
+                    </image>
+                </ImageView>
+                <Label styleClass="titulo" text="Clínica Huellas - Mascotas" />
+            </children>
+        </HBox>
     </top>
+    <bottom>
+        <BorderPane styleClass="pie">
+            <left>
+                <Label styleClass="nombre-alumno" text="Javier Peña Serrano" BorderPane.alignment="CENTER" />
+            </left>
+        </BorderPane>
+    </bottom>
 </BorderPane>
