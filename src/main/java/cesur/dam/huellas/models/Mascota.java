@@ -26,6 +26,14 @@ public class Mascota {
         this.telefonoDueno = telefonoDueno;
     }
 
+    public double getTotalFacturado() {
+        double total = 0;
+        for (Visita v : visitas) {
+            total += v.getImporte();
+        }
+        return total;
+    }
+
     public int getId() {
         return id;
     }

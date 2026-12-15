@@ -11,6 +11,7 @@ import javafx.scene.control.Alert;
 import javafx.scene.control.ButtonBar;
 import javafx.scene.control.ButtonType;
 import javafx.scene.control.ChoiceBox;
+import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
@@ -33,6 +34,10 @@ public class PrincipalController implements Initializable {
     private TableColumn<Mascota, String> colEspecie;
     @FXML
     private TableColumn<Mascota, String> colDueno;
+    @FXML
+    private Label lblResumen;
+    @FXML
+    private Label lblTotal;
 
     private ObservableList<Mascota> visibles;
 
@@ -53,6 +58,7 @@ public class PrincipalController implements Initializable {
         choiceEspecie.getSelectionModel().selectedItemProperty().addListener((obs, viejo, nuevo) -> filtrar());
 
         filtrar();
+        actualizarResumen();
     }
 
     private void filtrar() {
@@ -67,6 +73,15 @@ public class PrincipalController implements Initializable {
                 visibles.add(m);
             }
         }
+    }
+
+    private void actualizarResumen() {
+        String resumen = "";
+        for (String especie : MascotaDAO.ESPECIES) {
+            resumen += especie + ": " + MascotaDAO.contarEspecie(especie) + "    ";
+        }
+        lblResumen.setText(resumen.trim());
+        lblTotal.setText(String.format("Total facturado: %.2f €", MascotaDAO.totalFacturado()));
     }
 
     @FXML
@@ -90,6 +105,7 @@ public class PrincipalController implements Initializable {
         if (result.get() == okButton) {
             MascotaDAO.borrar(seleccionada);
             filtrar();
+            actualizarResumen();
         }
     }
 

@@ -46,4 +46,22 @@ public class MascotaDAO {
             mascota.setUltimaVisita(fecha);
         }
     }
+
+    public static int contarEspecie(String especie) {
+        int cont = 0;
+        for (Mascota m : mascotas) {
+            if (m.getEspecie().equals(especie)) {
+                cont++;
+            }
+        }
+        return cont;
+    }
+
+    public static double totalFacturado() {
+        double total = 0;
+        for (Mascota m : mascotas) {
+            total += m.getTotalFacturado();
+        }
+        return total;
+    }
 }

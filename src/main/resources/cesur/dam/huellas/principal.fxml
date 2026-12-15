@@ -35,6 +35,13 @@
                   <TableColumn fx:id="colDueno" prefWidth="330.0" text="Dueño" />
               </columns>
             </TableView>
+            <VBox spacing="5.0" styleClass="panel-resumen">
+               <children>
+                  <Label styleClass="subtitulo" text="Resumen" />
+                  <Label fx:id="lblResumen" />
+                  <Label fx:id="lblTotal" />
+               </children>
+            </VBox>
          </children>
       </VBox>
    </center>
