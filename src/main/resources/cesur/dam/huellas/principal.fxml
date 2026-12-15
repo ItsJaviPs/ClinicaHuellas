@@ -1,9 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.geometry.Insets?>
+<?import javafx.scene.control.ChoiceBox?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.TableColumn?>
 <?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.BorderPane?>
@@ -17,6 +19,14 @@
             <Insets bottom="15.0" left="20.0" right="20.0" top="15.0" />
          </padding>
          <children>
+            <HBox alignment="CENTER_LEFT" spacing="10.0">
+               <children>
+                  <Label text="Buscar por nombre:" />
+                  <TextField fx:id="txtBuscar" prefWidth="250.0" promptText="Escribe parte del nombre" />
+                  <Label text="Especie:" />
+                  <ChoiceBox fx:id="choiceEspecie" prefWidth="150.0" />
+               </children>
+            </HBox>
             <TableView fx:id="tablaMascotas" prefHeight="330.0" prefWidth="200.0">
               <columns>
                 <TableColumn fx:id="colNombre" prefWidth="270.0" text="Nombre" />
