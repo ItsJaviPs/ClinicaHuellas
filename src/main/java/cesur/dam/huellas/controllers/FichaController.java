@@ -48,6 +48,8 @@ public class FichaController implements Initializable {
     @FXML
     private TextField txtImporte;
     @FXML
+    private Label lblNumVisitas;
+    @FXML
     private Label lblTotal;
 
     private Mascota mascota;
@@ -91,6 +93,7 @@ public class FichaController implements Initializable {
 
     private void actualizarTotales() {
         lblUltimaVisita.setText(mascota.getUltimaVisita() == null ? "Ninguna" : mascota.getUltimaVisita().toString());
+        lblNumVisitas.setText("Nº de visitas: " + mascota.getVisitas().size());
         lblTotal.setText(String.format("Total facturado: %.2f €", mascota.getTotalFacturado()));
     }
 

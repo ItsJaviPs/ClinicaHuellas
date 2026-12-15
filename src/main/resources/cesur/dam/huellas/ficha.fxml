@@ -95,6 +95,7 @@
             </HBox>
             <HBox spacing="30.0" styleClass="panel-resumen">
                <children>
+                  <Label fx:id="lblNumVisitas" />
                   <Label fx:id="lblTotal" />
                </children>
             </HBox>
